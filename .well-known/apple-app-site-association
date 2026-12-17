@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4DT6XGJF29.sardor.OverlaneDrive"],
+        "components": [
+          {
+            "/": "/overlanedrive/race/*",
+            "comment": "Overlane Drive 1.2: a friend's challenge, the game reading its # part"
+          }
+        ]
+      }
+    ]
+  }
+}

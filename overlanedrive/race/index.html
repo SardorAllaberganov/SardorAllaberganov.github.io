@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Overlane Drive — A challenge</title>
+<meta name="description" content="A friend’s challenge in Overlane Drive: the same road, the same traffic. Can you go further?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A challenge in Overlane Drive">
+<meta property="og:description" content="Same road, same traffic. Can you go further?">
+<!--
+  Overlane Drive 1.2: a friend's challenge («Побей мой заезд»). The challenge is in the address after
+  the #, which browsers never send to the server: v1-<name>-<metres>-<road>-<seed>, as the game writes
+  it (GameCore's Challenge). Read here in the browser only, and handed to the game with its own scheme,
+  overlanedrive://race#…, since a link to this page tapped on this page stays in the browser.
+  Self-contained: no outside resources, nothing loaded or sent.
+-->
+<style>
+  :root {
+    --bg: #070a14;
+    --card: #0d1222;
+    --text: #e9eef7;
+    --muted: #8c96b4;
+    --line: rgba(140, 150, 180, 0.25);
+    --cyan: #39d5ff;
+    --red: #e3263b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 56px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  nav button {
+    font: inherit;
+    font-size: 15px;
+    color: var(--cyan);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 14px;
+    cursor: pointer;
+  }
+  nav button[aria-pressed="true"] { border-color: var(--cyan); }
+  .brand { font-weight: 800; letter-spacing: 0.14em; font-style: italic; margin: 0 0 18px; }
+  .brand span { color: var(--red); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px 18px;
+  }
+  .who {
+    margin: 0;
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .distance { margin: 4px 0 0; font-size: 52px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .road { margin: 0 0 14px; color: var(--muted); font-weight: 600; }
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    margin: 12px 0 0;
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #0f1425;
+    color: var(--text);
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .button.main { background: var(--red); border-color: var(--red); color: #fff; }
+  h2 { font-size: 17px; margin: 24px 0 4px; }
+  ol { margin: 4px 0 0; padding-left: 1.4em; }
+  li, p { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 15px; }
+  a { color: var(--cyan); }
+</style>
+</head>
+<body>
+<main>
+
+<nav aria-label="Language">
+  <button type="button" data-lang="en" lang="en">English</button>
+  <button type="button" data-lang="ru" lang="ru">Русский</button>
+  <button type="button" data-lang="uz" lang="uz">O‘zbekcha</button>
+</nav>
+
+<p class="brand" aria-label="Overlane Drive">OVERLANE <span>DRIVE</span></p>
+
+<section id="challenge" aria-labelledby="who">
+  <h1 class="who" id="who">A friend challenges you</h1>
+  <p class="distance" id="distance"></p>
+  <p class="road" id="road"></p>
+  <p id="rules">You get the same road: the same traffic, pile-ups and canisters. Go one metre further and you win.</p>
+  <a class="button main" id="open" href="overlanedrive://race">Open the challenge in the game</a>
+  <a class="button" id="get" href="https://apps.apple.com/app/id6830696062">Get the game, free on the App Store</a>
+  <h2 id="new-title">New to the game?</h2>
+  <ol>
+    <li id="step-1">Get it from the App Store.</li>
+    <li id="step-2">Come back to this page and tap Open the challenge in the game.</li>
+  </ol>
+  <p class="muted" id="update">Have the game already? Update it first: older versions can’t open a challenge.</p>
+  <p class="muted"><span id="private">The challenge travels in the link itself: nothing about it is sent or kept anywhere.</span> <a href="../privacy/" id="privacy">Privacy policy</a></p>
+</section>
+
+<section id="broken" hidden>
+  <h1 class="who" id="broken-title">A challenge</h1>
+  <p id="broken-words">This challenge link is incomplete. Ask your friend to send it again.</p>
+  <a class="button" id="broken-get" href="https://apps.apple.com/app/id6830696062">Get the game, free on the App Store</a>
+</section>
+
+</main>
+<script>
+"use strict";
+const words = {
+  en: {
+    title: "Overlane Drive — A challenge",
+    who: (name) => name ? name + " challenges you" : "A friend challenges you",
+    km: "km",
+    roads: { night: "Night Highway", desert: "Desert", coast: "Coast", city: "City" },
+    rules: "You get the same road: the same traffic, pile-ups and canisters. Go one metre further and you win.",
+    open: "Open the challenge in the game",
+    get: "Get the game, free on the App Store",
+    newTitle: "New to the game?",
+    step1: "Get it from the App Store.",
+    step2: "Come back to this page and tap Open the challenge in the game.",
+    update: "Have the game already? Update it first: older versions can’t open a challenge.",
+    private: "The challenge travels in the link itself: nothing about it is sent or kept anywhere.",
+    privacy: "Privacy policy",
+    brokenTitle: "A challenge",
+    broken: "This challenge link is incomplete. Ask your friend to send it again."
+  },
+  ru: {
+    title: "Overlane Drive — Вызов",
+    who: (name) => name ? name + " бросает вам вызов" : "Друг бросает вам вызов",
+    km: "км",
+    roads: { night: "Ночное шоссе", desert: "Пустыня", coast: "Побережье", city: "Город" },
+    rules: "Вам достанется та же дорога: те же машины, аварии и баллоны. Проедьте хотя бы на метр дальше — и вы победили.",
+    open: "Открыть вызов в игре",
+    get: "Загрузить игру бесплатно в App Store",
+    newTitle: "Ещё нет игры?",
+    step1: "Загрузите её из App Store.",
+    step2: "Вернитесь на эту страницу и нажмите «Открыть вызов в игре».",
+    update: "Игра уже есть? Сначала обновите её: старые версии не открывают вызовы.",
+    private: "Вызов передаётся в самой ссылке: никуда не отправляется и нигде не хранится.",
+    privacy: "Политика конфиденциальности",
+    brokenTitle: "Вызов",
+    broken: "Ссылка на вызов неполная. Попросите друга отправить её ещё раз."
+  },
+  uz: {
+    title: "Overlane Drive — Bellashuv",
+    who: (name) => name ? name + " sizni bellashuvga chorlaydi" : "Do‘stingiz sizni bellashuvga chorlaydi",
+    km: "km",
+    roads: { night: "Tungi trassa", desert: "Cho‘l", coast: "Sohil", city: "Shahar" },
+    rules: "Sizga xuddi shu yo‘l tushadi: o‘sha mashinalar, avariyalar va ballonlar. Kamida bir metr uzoqroqqa boring — va siz g‘olibsiz.",
+    open: "Bellashuvni o‘yinda ochish",
+    get: "O‘yinni App Store’dan bepul yuklab olish",
+    newTitle: "O‘yin hali yo‘qmi?",
+    step1: "Uni App Store’dan yuklab oling.",
+    step2: "Shu sahifaga qaytib, «Bellashuvni o‘yinda ochish» tugmasini bosing.",
+    update: "O‘yin bormi? Avval uni yangilang: eski versiyalar bellashuvni ocholmaydi.",
+    private: "Bellashuv havolaning o‘zida: u hech qayerga yuborilmaydi va hech qayerda saqlanmaydi.",
+    privacy: "Maxfiylik siyosati",
+    brokenTitle: "Bellashuv",
+    broken: "Bellashuv havolasi to‘liq emas. Do‘stingizdan uni qayta yuborishni so‘rang."
+  }
+};
+
+// The challenge as the game writes it (GameCore's Challenge): v1-<name>-<metres>-<road>-<seed>, the
+// name's bytes percent-encoded but letters and digits, so its hyphens can't split it.
+function readChallenge(fragment) {
+  const parts = fragment.split("-");
+  if (parts.length !== 5 || parts[0] !== "v1") return null;
+  let name;
+  try {
+    name = decodeURIComponent(parts[1]);
+  } catch (error) {
+    return null;
+  }
+  // Shown as text only, never as markup; control characters out, and no longer than the game allows.
+  name = Array.from(name.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim()).slice(0, 16).join("");
+  if (!/^[0-9]+$/.test(parts[2])) return null;
+  const metres = Number(parts[2]);
+  if (metres < 1 || metres > 1000000) return null;
+  if (!["night", "desert", "coast", "city"].includes(parts[3])) return null;
+  if (!/^[0-9a-fA-F]{1,16}$/.test(parts[4])) return null;
+  return { name: name, metres: metres, road: parts[3] };
+}
+
+// Read again whenever the # part changes: a second challenge opened in the same tab doesn't reload the page.
+let fragment = "";
+let challenge = null;
+const languages = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+  .map((code) => String(code).toLowerCase().slice(0, 2));
+let language = languages.find((code) => words[code]) || "en";
+
+function set(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+function show(code) {
+  language = code;
+  const w = words[code];
+  document.documentElement.lang = code;
+  document.title = w.title;
+  for (const button of document.querySelectorAll("nav button")) {
+    button.setAttribute("aria-pressed", button.dataset.lang === code ? "true" : "false");
+  }
+  if (challenge) {
+    const locale = code === "uz" ? "uz-Latn" : code;
+    const kilometres = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(challenge.metres / 1000);
+    set("who", w.who(challenge.name));
+    set("distance", kilometres + " " + w.km);
+    set("road", w.roads[challenge.road]);
+    set("rules", w.rules);
+    set("open", w.open);
+    set("get", w.get);
+    set("new-title", w.newTitle);
+    set("step-1", w.step1);
+    set("step-2", w.step2);
+    set("update", w.update);
+    set("private", w.private);
+    set("privacy", w.privacy);
+  } else {
+    set("broken-title", w.brokenTitle);
+    set("broken-words", w.broken);
+    set("broken-get", w.get);
+  }
+}
+
+function load() {
+  fragment = location.hash.slice(1);
+  challenge = readChallenge(fragment);
+  document.getElementById("open").href = challenge ? "overlanedrive://race#" + fragment : "#";
+  document.getElementById("challenge").hidden = !challenge;
+  document.getElementById("broken").hidden = !!challenge;
+  show(language);
+}
+
+for (const button of document.querySelectorAll("nav button")) {
+  button.addEventListener("click", () => show(button.dataset.lang));
+}
+window.addEventListener("hashchange", load);
+load();
+</script>
+</body>
+</html>

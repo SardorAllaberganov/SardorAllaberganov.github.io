@@ -19,9 +19,9 @@ h1, h2 { line-height: 1.25; }
 <p class="wordmark"><a href="../index.html">AvtoLog</a></p>
 <h1>Privacy Policy</h1>
 <p class="contact">Questions and help: <a href="mailto:mr.sardor2904@gmail.com">mr.sardor2904@gmail.com</a></p>
-<p class="revised">Revised 10 December 2026</p>
+<p class="revised">Revised 20 December 2026</p>
 <h2>1. In short</h2>
-<p>AvtoLog keeps your records on your iPhone. The app has no account of its own, no server run by the developer, no advertising and no gathering of statistics about you. The developer does not receive your records and passes them to no one. Below: what is kept, and when data leaves the iPhone.</p>
+<p>AvtoLog keeps your records on your iPhone. The app has no account of its own, no server run by the developer and no advertising. The developer does not receive your records and passes them to no one. While “Usage statistics” is on, the app sends anonymous statistics to Google Firebase (part 5); you can turn them off in Settings. Below: what is kept, and when data leaves the iPhone.</p>
 <h2>2. What you enter and where it is kept</h2>
 <p>You enter details of your cars — make, model, year, mileage and, if you wish, the licence plate; service records — date, mileage, cost, notes, the name of the mechanic or workshop, photos; reminders; and settings, such as your name and language. If you save mechanics, their names, phones, addresses, landmarks, notes and map pins are kept there too.</p>
 <p>All of it is kept in the app’s database on your iPhone. A short summary — the cars, their mileage and what is due next — is kept beside it for the widgets on the same iPhone. A photo is kept as a reduced copy, without the place where it was taken. Copies of the files you make — the PDF passport, the CSV, the backup — are kept on the iPhone under “My exports”, so that you can share them again, and the app removes old ones itself.</p>
@@ -34,18 +34,21 @@ h1, h2 { line-height: 1.25; }
 <p>Siri and Shortcuts. When you ask Siri to record your mileage, or run a shortcut, Apple handles the request under its own rules — on the iPhone or on its servers. The app shows your cars’ names with their mileage, so that you can choose a car, and its answer — for example, that the mileage was recorded. Shortcuts you have made yourself — with the car you chose in them — are carried to your other devices by the iPhone, through iCloud.</p>
 <p>Notifications. They carry what a reminder needs — the car, the service, the mileage, the due date and a guide to the cost — and never the licence plate. The iPhone shows them on the Lock Screen and on Apple Watch as its own settings say.</p>
 <p>Support. The “Support” button in About opens an email in your own mail app, with nothing in it but the app’s version. If you send it, the developer receives your address and what you wrote, and uses them only to answer you.</p>
-<p>The app sends nothing else: it has no networking code of its own and no third-party libraries.</p>
+<p>The app sends nothing else, apart from the anonymous statistics in part 5 while they are on. It has no networking code of its own: those statistics are sent by Google’s Firebase library.</p>
 <h2>4. Permissions</h2>
 <p>The camera — only when you take a photo for a service record. You choose photos from your library yourself, and the app receives only the pictures you choose. Notifications — to remind you of what is due. Face ID or Touch ID — only if you turn the lock on: the app learns from the iPhone only the result of the check and receives neither an image of your face nor a fingerprint. Location — only when you tap “My location” on the map: it only moves the map, and the app does not save it. Contacts and the microphone are not used.</p>
-<h2>5. Diagnostics</h2>
-<p>The app gathers no usage statistics and sends no reports to the developer. Technical messages in the iPhone’s system log contain none of your data. If, in iPhone Settings, you have allowed analytics to be shared with app developers, Apple may pass the developer information about crashes and about how the app is used, in a form that does not identify you — that is a setting of the iPhone, not of the app. If you installed the app through TestFlight, Apple passes such information to the developer by itself, and it may include your name and e-mail address.</p>
+<h2>5. Usage statistics and diagnostics</h2>
+<p>While “Usage statistics” is on — and it is on from the first launch — the app sends anonymous information to Google Firebase: which screens you open, which actions you take (for example, “service logged” or “backup created”), how long you use the app, the versions of the app and of iOS, the iPhone’s model, and crash reports. From the IP address Google works out an approximate location — the country and the city. Firebase never receives your cars, records, licence plates, amounts, mileage, dates, notes, mechanics or photos, nor the advertising identifier.</p>
+<p>Google processes this information on the developer’s behalf, under Firebase’s terms. What is tied to this iPhone’s statistics ID is kept for two months, crash reports for 90 days. Summary reports — such as how many people opened the app in a month — carry no ID.</p>
+<p>You can turn the statistics off in Settings › Data or in Privacy: sending stops at once, and this iPhone’s statistics ID is deleted. If you turn them on again, the iPhone gets a new ID.</p>
+<p>Technical messages in the iPhone’s system log contain none of your data. If, in iPhone Settings, you have allowed analytics to be shared with app developers, Apple may pass the developer information about crashes and about how the app is used, in a form that does not identify you — that is a setting of the iPhone, not of the app. If you installed the app through TestFlight, Apple passes such information to the developer by itself, and it may include your name and e-mail address.</p>
 <h2>6. Deleting your data</h2>
 <p>In the app you can delete a service record, a reminder or a photo; a car can be moved to the archive. The “Delete all data” button in the app’s Settings deletes every car, record, reminder, photo, mechanic and export from the iPhone and returns the settings, apart from the language, to their defaults. To remove everything the app keeps on the iPhone, delete the app. Files you saved somewhere else or sent stay where you put them. The developer holds none of your records, so there is nothing to ask the developer to delete.</p>
 <h2>7. Children</h2>
-<p>The app is made for car owners and is not intended for children. The developer receives no data about anyone — beyond an email you yourself send to support.</p>
+<p>The app is made for car owners and is not intended for children. The developer receives no names, contacts or records — beyond an email you yourself send to support; the statistics in part 5 are anonymous.</p>
 <h2>8. Changes</h2>
 <p>If this policy changes, the revised text comes with an update of the app. The date it was revised is at the top.</p>
 <h2>9. Purchases</h2>
-<p>AvtoLog Pro is sold through the App Store. Apple handles the payment, your card and your purchase history under its own privacy policy. AvtoLog receives from the App Store only whether you have Pro, and keeps that on this iPhone; it sends nothing itself.</p>
+<p>AvtoLog Pro is sold through the App Store. Apple handles the payment, your card and your purchase history under its own privacy policy. AvtoLog receives from the App Store only whether you have Pro, and keeps that on this iPhone. While “Usage statistics” is on (part 5), they record that a purchase was started, completed or restored, and which plan was chosen — never your card or your Apple ID.</p>
 </body>
 </html>
